@@ -17,30 +17,40 @@ Every group gets the same 2,000 labels, so we ask where each model's knowledge c
 
 A3 and A4 share identical weights, so comparing them isolates fine-tuning against in-context learning. All tuning uses the validation set; each final model sees the test set once; the final model is picked by a rule fixed in advance.
 
-The full plan (design, specs, schedule) is in [`docs/Project_Plan_Priors_vs_Labels.pdf`](docs/Project_Plan_Priors_vs_Labels.pdf).
+The final report is [`docs/Report_Priors_vs_Labels.pdf`](docs/Report_Priors_vs_Labels.pdf); the original plan (design, specs, schedule) is [`docs/Project_Plan_Priors_vs_Labels.pdf`](docs/Project_Plan_Priors_vs_Labels.pdf).
 
-## Results so far
+## Results
 
-| Approach | Params | Train (min) | Val macro-F1 | Test acc | Test macro-F1 | Test macro-F1 (200 labels) | Status |
-|---|---|---|---|---|---|---|---|
-| A1 TF-IDF + Complement NB | 205,662 | 0.01 | 0.806 | 0.830 | **0.767** (95% CI 0.740 to 0.791) | 0.413 | done |
-| A2 DistilRoBERTa | | | | | | | in progress |
-| A3 Qwen2.5-0.5B + LoRA | | | | | | | in progress |
-| A4 Qwen2.5-0.5B few-shot | | | | | | | in progress |
+All runs on a Colab T4, seed 42; the 200-label column is the mean ± sd over seeds 42, 43 and 44.
 
-The notebook builds this table automatically from logged runs.
+| Approach | Parameters | Training time (min) | Validation macro-F1 | Test accuracy | Test macro-F1 | Test macro-F1 (200 examples) |
+|---|---|---|---|---|---|---|
+| A1 TF-IDF + Complement NB (baseline) | 205,662 | 0.01 | 0.806 | 0.830 | 0.767 | 0.413 |
+| A2 DistilRoBERTa fine-tuned | 82.12M | 1.00 | **0.878** | **0.900** | **0.858** | **0.616 ± 0.016** |
+| A3 Qwen2.5-0.5B + LoRA | 496.21M (2.17M trainable) | 2.53 | 0.862 | 0.892 | 0.832 | 0.274 ± 0.016 |
+| A4 Qwen2.5-0.5B few-shot (frozen) | 494.03M (0 trainable) | 0 | 0.511 | 0.577 | 0.495 | 0.376 ± 0.010 |
+| **Final model: A2** | 82.12M | 1.00 | 0.878 | 0.900 | 0.858 (95% CI 0.837 to 0.879) | 0.616 ± 0.016 |
+
+**What we found**
+* **Pretraining pays, when the method can use few labels.** The small fully fine-tuned encoder (A2) beats the baseline by 9 points at 2,000 labels and 20 points at 200, and beats a six-times-larger LoRA decoder (A3) by 2.6 points (paired bootstrap CI +0.3 to +4.9).
+* **More prior knowledge is not automatically more robust.** A3 collapses to 0.274 at 200 labels, below the baseline; with the same weights, in-context prompting (A4) does better there (0.376), while fine-tuning wins by 34 points at 2,000 labels.
+* **A quarter of A2's errors defeat all four approaches**, mostly label noise, mixed emotions or emotions outside the six labels. The rest come from reading the emotion word rather than the context. A2 is also over-confident: 62% of its errors are made with over 90% confidence.
+
+Hypotheses fixed before training: H1 (pretrained fine-tuning beats the baseline) supported; H2 (A1 loses most, A4 least at 200 labels) partly; H3 (frozen A4 below fine-tuned A3) supported at 2,000 labels, reversed at 200.
 
 ## Repository
 
 ```
 LLM_OpenEnded_Lab_Emotion_Classification_Group.ipynb   the single submission notebook (runs end to end on a T4)
+docs/Report_Priors_vs_Labels.pdf                       final report
 docs/Project_Plan_Priors_vs_Labels.pdf                 project plan and work split
+docs/src/                                              source of the report and its figures
 parts/                                                 each member's working notebook and results_<name>.json
 ```
 
 ## Run it
 
-Open the notebook in Google Colab, choose `Runtime -> Change runtime type -> T4 GPU`, then `Runtime -> Run all`.
+Open the notebook in Google Colab, choose `Runtime -> Change runtime type -> T4 GPU`, then `Runtime -> Run all` (about an hour; each training run takes under 3 minutes).
 
 ## How we work
 
