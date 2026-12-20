@@ -167,7 +167,7 @@ pages.append(f"""
   <div class="cover-team">
     <div class="member"><span class="bar" style="background:{OWN['Asma']}"></span><div><b>Asma Imran Chaudhry</b><span>481920</span><em>Harness, Tasks 1–2, 4, 6, integration</em></div></div>
     <div class="member"><span class="bar" style="background:{OWN['Fatima']}"></span><div><b>Fatima tuz Zahra</b><span>478087</span><em>Task 3: A2 and A3</em></div></div>
-    <div class="member"><span class="bar" style="background:{OWN['Emaan']}"></span><div><b>Emaan</b><span>481852</span><em>Task 3: A4 · Task 5</em></div></div>
+    <div class="member"><span class="bar" style="background:{OWN['Emaan']}"></span><div><b>Emaan Khuram</b><span>481852</span><em>Task 3: A4 · Task 5</em></div></div>
   </div>
   <div class="cover-foot"><span>20 December 2026</span><span>github.com/asmaic/priors-vs-labels-emotion-classification</span></div>
 </section>""")
@@ -289,7 +289,7 @@ pages.append(f"""
   <table class="contrib">
     <tr><th><i style="background:{OWN['Asma']}"></i>Asma Imran Chaudhry</th><td>Project design and plan; shared data split and evaluation harness; Task 1; Task 2 (A1) and the retriever; Task 4; results table, significance tests, hypothesis checks; Task 6; merging the three parts, the Task 5 written discussion (on Emaan’s analysis), repository and report.</td></tr>
     <tr><th><i style="background:{OWN['Fatima']}"></i>Fatima tuz Zahra</th><td>Task 3: A2 (encoder fine-tuning, RoBERTa comparison) and A3 (Qwen + LoRA), a shared training loop, all 2,000- and 200-label runs and their analysis (PR #2).</td></tr>
-    <tr><th><i style="background:{OWN['Emaan']}"></i>Emaan</th><td>Task 3: A4 (rank-classification prompting, retrieval and calibration study, kNN and zero-shot controls); Task 5 error-analysis and reliability code (PR #1).</td></tr>
+    <tr><th><i style="background:{OWN['Emaan']}"></i>Emaan Khuram</th><td>Task 3: A4 (rank-classification prompting, retrieval and calibration study, kNN and zero-shot controls); Task 5 error-analysis and reliability code (PR #1).</td></tr>
   </table>
 </section>""")
 

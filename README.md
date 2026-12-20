@@ -17,7 +17,7 @@ Every group gets the same 2,000 labels, so we ask where each model's knowledge c
 
 A3 and A4 share identical weights, so comparing them isolates fine-tuning against in-context learning. All tuning uses the validation set; each final model sees the test set once; the final model is picked by a rule fixed in advance.
 
-The final report is [`docs/Report_Priors_vs_Labels.pdf`](docs/Report_Priors_vs_Labels.pdf); the original plan (design, specs, schedule) is [`docs/Project_Plan_Priors_vs_Labels.pdf`](docs/Project_Plan_Priors_vs_Labels.pdf).
+The final report is [`docs/Report_Priors_vs_Labels.pdf`](docs/Report_Priors_vs_Labels.pdf).
 
 ## Results
 
@@ -59,7 +59,6 @@ Hypotheses fixed before training: H1 (pretrained fine-tuning beats the baseline)
 ```
 LLM_OpenEnded_Lab_Emotion_Classification_Group.ipynb   the single submission notebook (runs end to end on a T4)
 docs/Report_Priors_vs_Labels.pdf                       final report
-docs/Project_Plan_Priors_vs_Labels.pdf                 project plan and work split
 docs/figures/                                          README figures
 docs/src/                                              scripts that build the report and figures from the logged runs
 parts/                                                 each member's working notebook and results_<name>.json
@@ -83,4 +82,4 @@ Each member's contribution is visible in the commit history and under **Insights
 |---|---|---|
 | Asma Imran Chaudhry | 481920 | Data split, evaluation harness, Task 1, Task 2 (A1), Task 4, results table, Task 6, report |
 | Fatima tuz Zahra | 478087 | Task 3: A2 and A3 |
-| Emaan | 481852 | Task 3: A4; Task 5 error analysis |
+| Emaan Khuram | 481852 | Task 3: A4; Task 5 error analysis |
