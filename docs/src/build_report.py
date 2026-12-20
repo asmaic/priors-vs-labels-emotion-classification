@@ -167,7 +167,7 @@ pages.append(f"""
   <div class="cover-team">
     <div class="member"><span class="bar" style="background:{OWN['Asma']}"></span><div><b>Asma Imran Chaudhry</b><span>481920</span><em>Harness, Tasks 1–2, 4, 6, integration</em></div></div>
     <div class="member"><span class="bar" style="background:{OWN['Fatima']}"></span><div><b>Fatima tuz Zahra</b><span>478087</span><em>Task 3: A2 and A3</em></div></div>
-    <div class="member"><span class="bar" style="background:{OWN['Emaan']}"></span><div><b>Emaan</b><span>reg. no.</span><em>Task 3: A4 · Task 5</em></div></div>
+    <div class="member"><span class="bar" style="background:{OWN['Emaan']}"></span><div><b>Emaan</b><span>481852</span><em>Task 3: A4 · Task 5</em></div></div>
   </div>
   <div class="cover-foot"><span>20 December 2026</span><span>github.com/asmaic/priors-vs-labels-emotion-classification</span></div>
 </section>""")
