@@ -55,5 +55,5 @@ Each member's contribution is visible in the commit history and under **Insights
 | Member | Registration No. | Responsibilities |
 |---|---|---|
 | Asma Imran Chaudhry | 481920 | Data split, evaluation harness, Task 1, Task 2 (A1), Task 4, results table, Task 6, report |
-| Fatima tuz Zahra | | Task 3: A2 and A3 |
+| Fatima tuz Zahra | 478087 | Task 3: A2 and A3 |
 | Emaan | | Task 3: A4; Task 5 error analysis |
