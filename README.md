@@ -4,6 +4,8 @@
 
 CS 417 Large Language Models, Open-Ended Lab, NUST SEECS.
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/asmaic/priors-vs-labels-emotion-classification/blob/main/LLM_OpenEnded_Lab_Emotion_Classification_Group.ipynb) Runtime → Change runtime type → T4 GPU, then Runtime → Run all (about an hour).
+
 ## The idea
 
 Every group gets the same 2,000 labels, so we ask where each model's knowledge comes from: the labels, or pretraining. We compare four approaches, each leaning more on pretraining than the last:
